@@ -1,3 +1,10 @@
+try:
+    import psutil
+except ImportError:
+    print("[!] psutil is not installed.")
+    print("[+] Install it with: python -m pip install psutil")
+    exit(1)
+
 import os
 import time
 import psutil
@@ -6,6 +13,20 @@ import urllib.request
 import ipaddress
 import random
 from datetime import datetime
+
+
+# -----------------------------
+# Update Module (assets/netspecter_updates.py)
+# -----------------------------
+
+import sys
+
+try:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "assets"))
+    import netspecter_updates
+except Exception as e:
+    netspecter_updates = None
+    updates_error = str(e)
 
 
 # -----------------------------
@@ -55,11 +76,11 @@ def analyze_process_risk(proc_name, remote_ip, remote_port, is_root):
 #_____________________________
 
 CATEGORY_RISK = {
-    "ACCESS_CONTROL": "CRITICAL",          # Privilege misuse = worst case
-    "NETWORK_EXPOSURE": "HIGH",             # Attack surface visible
-    "CONFIGURATION_HYGIENE": "MEDIUM",      # Fixable but dangerous if ignored
-    "PROCESS_BEHAVIOR": "MEDIUM",           # Context dependent
-    "ANOMALOUS_ACTIVITY": "LOW"             # Unknown but monitored
+    "ACCESS_CONTROL": "CRITICAL",
+    "NETWORK_EXPOSURE": "HIGH",
+    "CONFIGURATION_HYGIENE": "MEDIUM",
+    "PROCESS_BEHAVIOR": "MEDIUM",
+    "ANOMALOUS_ACTIVITY": "LOW"
 }
 #_____________________________
 
@@ -200,6 +221,8 @@ def analyze_network_position(show=True):
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.connect(("8.8.8.8", 80))
         local_ip = s.getsockname()[0]
+    except OSError:
+        local_ip = "Unavailable"
     finally:
         s.close()
 
@@ -209,7 +232,6 @@ def analyze_network_position(show=True):
     except Exception:
            public_ip = None
 
-    # Determine exposure
     if public_ip:
         if local_ip == public_ip:
             exposure = "DIRECT EXPOSURE"
@@ -221,12 +243,10 @@ def analyze_network_position(show=True):
         exposure = "OFFLINE/RESTRICTED"
         fid = "OFFLINE"
 
-    # Classify the finding
     category = classify_finding(fid)
     risk = CATEGORY_RISK[category]
     suggestion = CATEGORY_SUGGESTION[category]
 
-    # Print results
     if show:
         print(f"Local IP    : {local_ip}")
         print(f"Public IP   : {public_ip}")
@@ -283,7 +303,7 @@ def map_process_network_activity():
             )
 
             if score < 20:
-                continue  # ignore low risk noise
+                continue
 
             print(f"PROCESS      : {proc_name} (PID {conn.pid})")
             print(f"REMOTE       : {remote_ip}:{remote_port}")
@@ -309,14 +329,11 @@ def map_process_network_activity():
 def full_exposure_check():
     print("\n[+] Running full exposure analysis...")
 
-    # -----------------------------
-    # Step 1: Collect raw data
-    # -----------------------------
     ports = scan_open_ports(show=False)           # Option 1 logic
     net = analyze_network_position(show=False)    # Option 2 logic
 
     # -----------------------------
-    # Step 2: Calculate exposure score
+    # Calculate exposure score
     # -----------------------------
     score = calculate_exposure_score(
         net["local_ip"],
@@ -326,9 +343,6 @@ def full_exposure_check():
 
     severity = risk_level(score)
 
-    # -----------------------------
-    # Step 3: Explain findings
-    # -----------------------------
     reasons = []
     suggestions = set()
 
@@ -352,9 +366,6 @@ def full_exposure_check():
     if not reasons:
         reasons.append("No significant exposure detected")
 
-    # -----------------------------
-    # Step 4: Display final report
-    # -----------------------------
     print("========== FULL EXPOSURE REPORT ==========")
     print(f"Local IP        : {net['local_ip']}")
     print(f"Public IP       : {net['public_ip']}")
@@ -380,9 +391,6 @@ def monitor_mode():
     print("\n[+] Monitor mode started (Ctrl+C to stop)")
 
     try:
-        # -----------------------------
-        # STEP 1: Create baseline
-        # -----------------------------
         baseline_ports = set()
         baseline_processes = set()
 
@@ -401,9 +409,6 @@ def monitor_mode():
 
         print("[+] Baseline captured. Monitoring for changes...\n")
 
-        # -----------------------------
-        # STEP 2: Continuous monitoring
-        # -----------------------------
         while True:
             time.sleep(10)
 
@@ -440,26 +445,23 @@ def monitor_mode():
             # -----------------------------
 
             print(f"[{datetime.now().strftime('%H:%M:%S')}] ALERT ...")
-            # No Change
+
             if not new_ports and not new_processes and not closed_ports and not stopped_processes:
                 print("[✓] No suspicious changes detected")
             else:
                 current_time = datetime.now().strftime('%H:%M:%S')
                 print(f"[{current_time}] ALERT ...")
 
-                # New ports
                 for port in new_ports:
                     print(f"\n[ALERT] New port opened: {port}")
                     print("RISK        : HIGH")
                     print("SUGGESTION  : Check which service opened this port")
                     print("-" * 40)
 
-                # Closed ports
                 for port in closed_ports:
                     print(f"\n[INFO] Port closed: {port}")
                     print("-" * 40)
 
-                # New processes
                 for pid, proc in new_processes:
                     RISK = monitor_mode_risk(proc)
 
@@ -627,9 +629,9 @@ def check_environment():
 #_____________________________
 
 def clear_screen():
-    # \033[H moves the cursor to the top-left
-    # \033[2J clears the entire screen
-    # \033[3J clears the scrollback buffer (optional but cleaner)
+    # \033[H moves the cursor to the top-left                    |
+    # \033[2J clears the entire screen                           | ---> This is really confusing, I can't remember them!
+    # \033[3J clears the scrollback buffer (optional but cleaner)|
     print("\033[H\033[2J\033[3J", end="")
 #_____________________________
 
@@ -640,6 +642,10 @@ def show_menu():
     print("3. Check process network activity")
     print("4. Full exposure check")
     print("5. Monitor mode (continuous)")
+    if netspecter_updates:
+        print(f"6. Background monitor ({netspecter_updates.status_summary()})")
+    else:
+        print(f"6. Background monitor (unavailable: {updates_error})")
     print("0. Exit")
     print("====================================")
 #_____________________________
@@ -669,6 +675,13 @@ def main():
         elif choice == "5":
             monitor_mode()
 
+        elif choice == "6":
+            if netspecter_updates:
+                netspecter_updates.monitor_menu()
+            else:
+                print(f"\n[!] Update module not loaded: {updates_error}")
+                time.sleep(2)
+
         elif choice == "0":
             print("\nExiting... Stay anonymous, stay secured!")
             break
@@ -685,5 +698,9 @@ def main():
 
 #_____________________________
 if __name__ == "__main__":
+    if netspecter_updates:
+        netspecter_updates.start_background_monitor()
     main()
+    if netspecter_updates:
+        netspecter_updates.stop_background_monitor()
 #_____________________________
