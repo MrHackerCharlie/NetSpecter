@@ -1,7 +1,7 @@
 # NetSpecter
 
-![Demo](screenshots/demo11.png)
-![Demo](screenshots/demo2.png)
+![Demo](screenshots/demo15.png)
+![Demo](screenshots/demo13.png)
 
 ### Real-Time Cyber Exposure & System Monitoring Tool
 
