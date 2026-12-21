@@ -7,8 +7,9 @@
 ## Kali Linux
 ![Demo](screenshots/demo1.png)
 ![Demo](screenshots/demo9.png)
+---
 #### This tool can run on windows 10/11, Linux and Mobile(Termux) as well
-
+---
 ### Real-Time Cyber Exposure & System Monitoring Tool
 
 **NetSpecter** is a lightweight, real-time cybersecurity monitoring system designed to help users understand their system’s exposure surface, detect unusual activity, and build security awareness through transparent analysis.
