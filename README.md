@@ -11,7 +11,7 @@ Built with a focus on **defensive security**, NetSpecter bridges the gap between
 
 ---
 
-## 🧠 Motivation
+## Motivation
 
 Modern systems run dozens of background processes and network services that most users are unaware of.
 This lack of visibility creates a gap between **system activity** and **user awareness**.
@@ -22,7 +22,7 @@ NetSpecter was built to answer a simple question:
 
 ---
 
-## 🚀 Core Features
+## Core Features
 
 * 🔍 **Open Port Analysis**
   Detects listening services and identifies exposed interfaces
@@ -54,7 +54,7 @@ NetSpecter was built to answer a simple question:
 
 ---
 
-## 🏗️ System Design
+## System Design
 
 NetSpecter follows a **baseline-delta monitoring model**:
 
@@ -72,13 +72,13 @@ This design ensures:
 
 ---
 
-## 🧪 Example Output
+## Example Output
 
 ```
 [10:49:34] ALERT ...
 
 [ALERT] New process started: bwrap (PID 13618)
-RISK        : MEDIUM
+RISK        : HIGH
 COMMAND     : bwrap --unshare-all ...
 SUGGESTION  : Verify if this process is legitimate
 ----------------------------------------
@@ -90,8 +90,8 @@ SUGGESTION  : Verify if this process is legitimate
 
 NetSpecter is strictly a **defensive cybersecurity tool**.
 
-* ❌ Does NOT exploit vulnerabilities
-* ❌ Does NOT perform offensive actions
+* ❌ Does NOT exploit vulnerabilities...
+* ❌ Does NOT perform offensive actions...
 * ✅ Designed for monitoring, awareness, and education
 
 This project aligns with ethical security practices and responsible use.
@@ -109,7 +109,7 @@ python netspecter.py
 
 ---
 
-## 🧩 Requirements
+## Requirements
 
 * Python 3.x
 * Linux-based system (recommended: Kali Linux / Ubuntu)
@@ -176,26 +176,6 @@ You can start `netspecter.py` from any directory; it finds `assets/` relative to
 * **Linux Audit backend.** The kernel reports every program start, so even a process that lives a few milliseconds is captured with its command line. It is used only if `auditd` is installed and running, the log is readable, and a harmless self-test (it runs `true` once) shows that NetSpecter's rule is loaded. The self-test repeats every five minutes. If auditd stops, NetSpecter falls back to polling and says so.
 * **Polling backend.** Every few seconds (default 2 s, 5 s on Termux) the process list is compared with the previous one, using PID plus creation time. Polling **can miss** a process that starts and exits between two snapshots, and exit times are only accurate to one interval. Linux kernel threads (`kworker`, …) are skipped.
 * Nothing is claimed to be captured on every platform. On Windows and Termux the Audit line reads `NOT APPLICABLE`.
-
-### Setting up Linux Audit (optional)
-
-NetSpecter never runs `sudo`, never changes audit settings by itself, and never runs a privileged command without you choosing it and typing `yes`.
-
-```bash
-sudo apt install auditd
-sudo systemctl enable --now auditd
-sudo auditctl -a always,exit -F arch=b64 -S execve -k netspecter_exec
-sudo auditctl -a always,exit -F arch=b32 -S execve -k netspecter_exec   # skip if rejected
-```
-
-These rules last until reboot. For permanent rules put the same lines in `/etc/audit/rules.d/netspecter.rules` and run `sudo augenrules --load` (this reloads **all** rule files, so review your other rules first). NetSpecter must be able to read `/var/log/audit/audit.log`: run it as root or grant your user read access (`log_group` in `/etc/audit/auditd.conf`).
-
-NetSpecter only ever adds or deletes rules with its own key `netspecter_exec` (`auditctl -a` / `-d`). It never deletes other rules, never uses `-D`, and a lookalike rule with a different key is never touched. To remove its rules: option 6 → Linux Audit setup, or
-
-```bash
-sudo auditctl -d always,exit -F arch=b64 -S execve -k netspecter_exec
-sudo auditctl -d always,exit -F arch=b32 -S execve -k netspecter_exec
-```
 
 ### Severity, logging and settings
 
