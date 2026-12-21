@@ -9,7 +9,7 @@
 ![Demo](screenshots/demo9.png)
 
 ---
-#### This tool can run on windows 10/11, Linux and Mobile(Termux) as well
+#### This tool can run on windows 10/11, Linux and Mobile(Termux) as well.
 ---
 ### Real-Time Cyber Exposure & System Monitoring Tool
 
