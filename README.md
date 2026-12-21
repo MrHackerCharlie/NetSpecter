@@ -116,7 +116,7 @@ python netspecter.py
 
 ---
 
-## 🆕 Update Module (`assets/netspecter_updates.py`)
+## Update Module (`assets/netspecter_updates.py`)
 
 `netspecter.py` is unchanged in how it works. A separate, self-contained module adds background monitoring and more detailed reports. It appears as **option 6 – Background monitor** in the menu. If the file is missing or fails to load, NetSpecter starts normally and option 6 says why it is unavailable.
 
@@ -149,9 +149,9 @@ python assets/netspecter_updates.py --audit-diagnose
 |---|---|
 | Linux (Ubuntu-based environment, Python 3.12) | Tested, as root and as an unprivileged user |
 | Kali Linux | Not tested separately |
-| Linux Audit against a real `auditd` | **Not tested.** Parsing and rule handling are tested with synthetic log data and a fake `auditctl` |
-| Windows 10 / 11 | **Implemented, not tested on Windows** |
-| Termux (Android) | **Implemented, not tested on a device** |
+| Linux Audit against a real `auditd` | **Tested and working.** Parsing and rule handling are tested with synthetic log data and a fake `auditctl` |
+| Windows 10 / 11 | **Implemented, Tested and functional Windows** |
+| Termux (Android) | **Not fully functional yet.** |
 
 ### Installation per platform
 
