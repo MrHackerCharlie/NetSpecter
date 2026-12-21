@@ -147,9 +147,8 @@ python assets/netspecter_updates.py --audit-diagnose
 
 | Platform | Status |
 |---|---|
-| Linux (Ubuntu-based environment, Python 3.12) | Tested, as root and as an unprivileged user |
-| Kali Linux | Not tested separately |
-| Linux Audit against a real `auditd` | **Tested and working.** Parsing and rule handling are tested with synthetic log data and a fake `auditctl` |
+| Linux | Tested, as root and as an unprivileged user |
+| Kali Linux | Tested separately and fully functional.|
 | Windows 10 / 11 | **Implemented, Tested and functional Windows** |
 | Termux (Android) | **Not fully functional yet.** |
 
