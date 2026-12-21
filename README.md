@@ -190,14 +190,6 @@ You can start `netspecter.py` from any directory; it finds `assets/` relative to
 * While you are in the original Monitor mode (option 5), the background monitor may print its own alerts for notable events at the same time.
 * Alerts printed while you are typing can appear in the middle of your input line; your input is not lost.
 
-### Running the tests
-
-```bash
-python -m unittest -v test_netspecter_updates
-```
-
-The tests use only the standard library. Windows and Termux are only simulated in them, and Linux Audit is tested with synthetic data.
-
 ---
 
 ## 📈 Future Work
