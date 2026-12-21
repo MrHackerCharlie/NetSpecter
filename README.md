@@ -1,11 +1,13 @@
 # NetSpecter
 
+## Windows 11
 ![Demo](screenshots/demo15.png)
 ![Demo](screenshots/demo13.png)
 
 ## Kali Linux
 ![Demo](screenshots/demo1.png)
 ![Demo](screenshots/demo9.png)
+#### This tool can run on windows 10/11, Linux and Mobile(Termux) as well
 
 ### Real-Time Cyber Exposure & System Monitoring Tool
 
