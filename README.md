@@ -244,7 +244,7 @@ NetSpecter is not just a tool, but a **learning platform** for:
 ## 👨‍💻 Author
 
 **Munish Manohar**
-(*Mr. Hacker Charlie*)
+(*Mr.HackerCharlie*)
 
 Cybersecurity enthusiast focused on ethical hacking, system security, and practical learning tools.
 
