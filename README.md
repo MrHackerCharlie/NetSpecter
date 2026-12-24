@@ -1,5 +1,10 @@
 # NetSpecter
 
+[![Python Version](https://img.shields.io/badge/python-3%2B-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge)](LICENSE)
+[![OSINT](https://img.shields.io/badge/Field-OSINT-purple.svg?style=for-the-badge)](https://en.wikipedia.org/wiki/Open-source_intelligence)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20WSL%20%7C%20Windows-orange.svg?style=for-the-badge&logo=linux)](https://www.kali.org/)
+
 ## Windows 11
 ![Demo](screenshots/demo15.png)
 ![Demo](screenshots/demo13.png)
