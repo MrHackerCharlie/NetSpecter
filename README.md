@@ -2,7 +2,7 @@
 
 [![Python Version](https://img.shields.io/badge/python-3%2B-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![SCANNER](https://img.shields.io/badge/Field-NETWORK SCANNER-purple.svg?style=for-the-badge)](https://en.wikipedia.org/wiki/Open-source_intelligence)
+[![SCANNER](https://img.shields.io/badge/Field-"SYSTEM MONITORING"-purple.svg?style=for-the-badge)](https://en.wikipedia.org/wiki/Open-source_intelligence)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20WSL%20%7C%20Windows-orange.svg?style=for-the-badge&logo=linux)](https://www.kali.org/)
 
 ## Windows 11
