@@ -231,6 +231,14 @@ NetSpecter is not just a tool, but a **learning platform** for:
 **Munish Manohar**
 (*Mr.HackerCharlie*)
 
+Subscribe to my YouTube Channel: https://youtube.com/@Mr.HackerCharlie
+
+Join my discord server: https://discord.gg/rbCmYGg2rd
+
+Follow me on X: https://x.com/MrHackerCharlie
+
+Check my website: https://mrhackercharlie.unaux.com
+
 Cybersecurity enthusiast focused on ethical hacking, system security, and practical learning tools.
 
 ---
