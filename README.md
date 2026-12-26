@@ -215,16 +215,6 @@ You can start `netspecter.py` from any directory; it finds `assets/` relative to
 
 ---
 
-## 📚 Educational Value
-
-NetSpecter is not just a tool, but a **learning platform** for:
-
-* System internals
-* Process lifecycle monitoring
-* Network exposure analysis
-* Defensive cybersecurity practices
-
----
 
 ## 👨‍💻 Author
 
